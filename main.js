@@ -443,62 +443,55 @@ function initIntroVideoScroll() {
     drawCurrentFrame();
   }
 
-  // Preload the video using Fetch API and update percentage progress
-  if (preloaderPct) {
-    preloaderPct.textContent = '0%';
-  }
-  
-  // Use XMLHttpRequest because it handles download progress tracking easily and natively
-  const xhr = new XMLHttpRequest();
-  xhr.open('GET', videoUrl, true);
-  xhr.responseType = 'blob';
-  
-  xhr.onprogress = (e) => {
-    if (e.lengthComputable) {
-      const pct = Math.round((e.loaded / e.total) * 100);
-      if (preloaderPct) {
-        preloaderPct.textContent = `${pct}%`;
-      }
+  // Stream video directly via HTML5 video for instant playback & range request support
+  video.src = videoUrl;
+  video.addEventListener('loadedmetadata', handleInitialized, { once: true });
+  video.addEventListener('canplay', handleInitialized, { once: true });
+  video.load();
+
+  // Fast, natural loading progression (0% to 100% in ~500-750ms without waiting for full 12MB download)
+  let loadProgress = 0;
+  if (preloaderPct) preloaderPct.textContent = '0%';
+
+  const progressInterval = setInterval(() => {
+    // Quick, smooth ramp-up towards ready state
+    if (loadProgress < 85) {
+      loadProgress += Math.floor(Math.random() * 12) + 12;
+      if (loadProgress > 85) loadProgress = 85;
+    } else if (loadProgress < 98) {
+      loadProgress += 4;
     }
-  };
-  
-  xhr.onload = () => {
-    if (xhr.status === 200) {
-      if (preloaderPct) {
-        preloaderPct.textContent = '100%';
-      }
-      const videoBlob = xhr.response;
-      const blobUrl = URL.createObjectURL(videoBlob);
-      
-      // Assign the local Blob URL to the video src
-      video.src = blobUrl;
-      video.addEventListener('loadedmetadata', handleInitialized, { once: true });
-      video.addEventListener('canplay', handleInitialized, { once: true });
-      video.load();
-      
-      // Hide preloader smoothly after video initialization
-      setTimeout(hidePreloader, 350);
-    } else {
-      // Fallback if XHR fails
-      console.warn("Preload failed, falling back to direct stream");
-      fallbackLoad();
+    if (preloaderPct) {
+      preloaderPct.textContent = `${Math.min(loadProgress, 99)}%`;
     }
-  };
-  
-  xhr.onerror = () => {
-    console.warn("Preload encountered network error, falling back to direct stream");
-    fallbackLoad();
-  };
-  
-  function fallbackLoad() {
-    video.src = videoUrl;
-    video.addEventListener('loadedmetadata', handleInitialized, { once: true });
-    video.addEventListener('canplay', handleInitialized, { once: true });
-    video.load();
+
+    // When video has metadata or first frame is drawn and counter is high enough, reveal immediately
+    if ((video.readyState >= 1 || firstFrameDrawn) && loadProgress >= 80) {
+      clearInterval(progressInterval);
+      if (preloaderPct) preloaderPct.textContent = '100%';
+      setTimeout(hidePreloader, 150);
+    }
+  }, 40);
+
+  // Hard safety timeout of 850ms so user is NEVER stuck on loading screen
+  setTimeout(() => {
+    clearInterval(progressInterval);
+    if (preloaderPct) preloaderPct.textContent = '100%';
     hidePreloader();
+  }, 850);
+
+  // Asynchronous background blob caching for seamless scrubbing cache once loaded
+  if (window.fetch) {
+    fetch(videoUrl)
+      .then(res => res.blob())
+      .then(blob => {
+        const blobUrl = URL.createObjectURL(blob);
+        const curTime = video.currentTime;
+        video.src = blobUrl;
+        video.currentTime = curTime;
+      })
+      .catch(() => {});
   }
-  
-  xhr.send();
 
   function startScrollTrigger() {
     const duration = video.duration && !isNaN(video.duration) ? video.duration : 29.95;

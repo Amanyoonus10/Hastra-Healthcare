@@ -57,16 +57,21 @@
     .contact-info-column .confidential-badge {
       font-size: 0.75rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      color: #DC2626;
-      padding: 4px 8px;
-      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      padding: 6px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
     }
 
     .contact-info-column .company-tagline {
       font-size: 0.95rem;
-      color: var(--text-muted);
+      color: #ffffff !important;
+      opacity: 0.95;
+      font-weight: 500;
       margin-bottom: 30px;
+      line-height: 1.5;
     }
 
     .contact-info-column .info-block {
@@ -81,23 +86,42 @@
 
     .contact-info-column .info-icon {
       font-size: 1.3rem;
-      color: var(--dark-navy) !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .contact-info-column .info-text h4 {
       font-size: 1.05rem;
       margin-bottom: 6px;
+      color: #ffffff !important;
+      font-weight: 700;
+      letter-spacing: 0.03em;
     }
 
     .contact-info-column .info-text p {
       font-size: 0.95rem;
-      color: var(--text-muted) !important;
-      line-height: 1.5;
+      color: #ffffff !important;
+      opacity: 0.95;
+      font-weight: 400;
+      line-height: 1.6;
     }
 
     .contact-info-column .contact-link {
-      color: var(--dark-navy) !important;
-      font-weight: 600;
+      color: #ffffff !important;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: var(--transition-fast);
+    }
+    .contact-info-column .contact-link:hover {
+      text-decoration: underline;
     }
 
     .contact-info-column .whatsapp-btn {
@@ -105,18 +129,25 @@
       align-items: center;
       gap: 8px;
       margin-top: 10px;
-      background: #000000;
-      color: #ffffff;
+      background: #ffffff !important;
+      color: #000000 !important;
       padding: 10px 20px;
       border-radius: 50px;
       font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+      border: 1px solid #ffffff !important;
+      transition: var(--transition-fast);
+    }
+    .contact-info-column .whatsapp-btn:hover {
+      background: #f1f5f9 !important;
+      transform: translateY(-2px);
     }
 
     .contact-info-column .contact-guarantees {
-      border-top: 1px solid var(--border-color);
-      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+      padding: 20px 0;
+      margin-bottom: 25px;
     }
 
     .contact-info-column .guarantee-item {
@@ -124,7 +155,9 @@
       align-items: center;
       gap: 10px;
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: #ffffff !important;
+      opacity: 0.95;
+      font-weight: 500;
       margin-bottom: 12px;
     }
     
@@ -135,7 +168,21 @@
     .contact-info-column .guarantee-item i {
       width: 18px;
       height: 18px;
-      color: var(--dark-navy) !important;
+      color: #ffffff !important;
+    }
+
+    .contact-info-column .info-card-footer {
+      color: #ffffff !important;
+      opacity: 0.92;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .contact-info-column .info-card-footer span:not(:last-child)::after {
+      content: " ·";
+      color: rgba(255, 255, 255, 0.4);
     }
 
     /* Right Column: Contact Form Card */
@@ -143,17 +190,21 @@
       padding: 40px;
       border-radius: var(--border-radius-lg);
       background: #000000 !important;
-      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
     }
     .contact-form-card h3 {
       font-size: 1.5rem;
       margin-bottom: 8px;
-      color: #ffffff;
+      color: #ffffff !important;
+      font-weight: 700;
     }
     .contact-form-card p {
       font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.7);
+      color: #ffffff !important;
+      opacity: 0.95;
+      font-weight: 400;
       margin-bottom: 30px;
+      line-height: 1.5;
     }
     .contact-form {
       display: grid;
@@ -165,10 +216,11 @@
     }
     .contact-form .form-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 8px;
-      color: #ffffff;
+      color: #ffffff !important;
+      letter-spacing: 0.02em;
     }
     .contact-form input,
     .contact-form select,
@@ -176,17 +228,19 @@
       width: 100%;
       padding: 14px 18px;
       border-radius: var(--border-radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
       font-family: var(--font-family);
       font-size: 0.95rem;
-      background: rgba(255, 255, 255, 0.05);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+      font-weight: 500;
       outline: none;
       transition: var(--transition-fast);
     }
     .contact-form input::placeholder,
     .contact-form textarea::placeholder {
-      color: rgba(255, 255, 255, 0.4);
+      color: rgba(255, 255, 255, 0.75) !important;
+      font-weight: 400;
     }
     .contact-form select option {
       background: #000000;
@@ -195,7 +249,8 @@
     .contact-form input:focus,
     .contact-form select:focus,
     .contact-form textarea:focus {
-      border-color: #ffffff;
+      border-color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.12) !important;
     }
     .contact-form textarea {
       resize: vertical;
@@ -208,6 +263,15 @@
       background-color: #ffffff !important;
       color: #000000 !important;
       border-color: #ffffff !important;
+      font-weight: 700 !important;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .contact-form-btn:hover {
+      background-color: #f1f5f9 !important;
+      transform: translateY(-2px);
     }
 
     /* Directory grid styles */
@@ -215,6 +279,23 @@
       font-size: 1.6rem;
       margin-bottom: 24px;
       text-align: center;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .directory-card {
+      background: #000000 !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
+    }
+    .directory-card-body h4 {
+      color: #ffffff !important;
+      font-weight: 700;
+    }
+    .directory-card-body p {
+      color: #ffffff !important;
+      opacity: 0.95;
+      font-weight: 400;
+      line-height: 1.5;
     }
 
 
@@ -343,7 +424,7 @@
               <div class="info-text">
                 <h4>Registered Office</h4>
                 <p>Hastra Healthcare Medical Devices<br>37/584, Minnaram Layout<br>Pourasimidhi Road, Kollamkudmughal<br>Ernakulam &mdash; Kerala, India 682030</p>
-                <p class="orn-meta" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;"><strong>ORN:</strong> NO0001GOCRR2</p>
+                <p class="orn-meta" style="font-size: 0.85rem; color: #ffffff; opacity: 0.95; margin-top: 4px;"><strong>ORN:</strong> NO0001GOCRR2</p>
               </div>
             </div>
 
