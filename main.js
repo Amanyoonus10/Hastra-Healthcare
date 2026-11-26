@@ -1381,5 +1381,23 @@ function initGlobalSearch() {
       closeSearch();
     }
   });
+
+  // Global Handler: Ensure Email / Gmail clicks open Gmail web composer directly
+  document.addEventListener('click', (e) => {
+    const mailLink = e.target.closest('a[href^="mailto:"]');
+    if (mailLink) {
+      e.preventDefault();
+      const href = mailLink.getAttribute('href');
+      const to = href.replace('mailto:', '').split('?')[0];
+      const query = href.includes('?') ? href.split('?')[1] : '';
+      const params = new URLSearchParams(query);
+      const subject = params.get('subject') || '';
+      const body = params.get('body') || '';
+      let gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}`;
+      if (subject) gmailUrl += `&su=${encodeURIComponent(subject)}`;
+      if (body) gmailUrl += `&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    }
+  });
 }
 

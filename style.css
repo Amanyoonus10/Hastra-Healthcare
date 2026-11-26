@@ -2257,6 +2257,7 @@ a {
 .social-links {
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .social-icon {
@@ -2277,9 +2278,19 @@ a {
   color: #000000;
 }
 
-.social-icon i {
+.social-icon:hover svg.custom-icon {
+  fill: #000000;
+}
+
+.social-icon i,
+.social-icon svg {
   width: 18px;
   height: 18px;
+}
+
+.social-icon svg.custom-icon {
+  fill: #ffffff;
+  transition: fill 0.2s ease;
 }
 
 .footer-links-column h4,
