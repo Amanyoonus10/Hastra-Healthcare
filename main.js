@@ -1282,6 +1282,7 @@ function initGlobalSearch() {
     { title: 'Obstetric & Gynaecology Consumables', desc: 'Disposable speculums, retractors, and loops.', url: '/product-portfolio.html#general-medical-card', category: 'Product', icon: 'package' },
     // Landing Sections
     { title: 'About Hastra Healthcare', desc: 'OEM brand purpose, corporate updates, and vision.', url: '/index.html#about', category: 'Section', icon: 'info' },
+    { title: 'Our Logo Story — Sanskrit Heritage', desc: 'An ancient script. A caring touch. Better health, quality of life, and compassion.', url: '/index.html#logo-story', category: 'Brand', icon: 'sparkles' },
     { title: 'Clinical Specialities & Facilities', desc: 'Sterile cleanrooms, CDSCO, and regulatory registrations.', url: '/index.html#specialties', category: 'Section', icon: 'shield' },
     { title: 'Surgeon Journey & Clinical Feedback', desc: 'Milestones, surgeon trials, and commercial network rollouts.', url: '/index.html#surgeon-journey', category: 'Section', icon: 'git-commit' },
     { title: 'Ethics & Compliance', desc: 'ISO 13485 audits, cleanroom classifications, and clinical standards.', url: '/index.html#ethics', category: 'Section', icon: 'heart' },
