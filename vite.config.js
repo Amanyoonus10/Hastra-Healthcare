@@ -12,7 +12,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         blueprints: resolve(__dirname, 'blueprints.html'),
         product_portfolio: resolve(__dirname, 'product-portfolio.html'),
-        contact: resolve(__dirname, 'contact.html')
+        contact: resolve(__dirname, 'contact.html'),
+        logo_story: resolve(__dirname, 'logo-story.html')
       }
     }
   }

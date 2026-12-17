@@ -16,7 +16,11 @@
   <script>
     (function() {
       var hash = window.location.hash;
-      var sections = ['#hero', '#specialties', '#logo-story', '#products', '#surgeon-journey', '#ethics', '#news', '#contact'];
+      if (hash === '#logo-story') {
+        window.location.replace('/logo-story.html');
+        return;
+      }
+      var sections = ['#hero', '#specialties', '#products', '#surgeon-journey', '#ethics', '#news', '#contact'];
       if (hash && sections.indexOf(hash) !== -1) {
         document.documentElement.classList.add('has-hash');
       }
@@ -386,67 +390,6 @@
             Your browser does not support the video tag.
           </video>
           <div class="brand-ad-vignette"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Logo Story Section -->
-    <section class="logo-story-section" id="logo-story">
-      <div class="container">
-        <div class="logo-story-shell">
-          <div class="logo-story-grid">
-            <!-- Left Cover Panel: Saffron Gold Emblem -->
-            <div class="logo-story-cover">
-              <div class="logo-story-mark-wrap">
-                <img src="/images/logo.png" alt="Hastra Healthcare Logo Mark" class="logo-story-mark">
-              </div>
-              <div class="logo-story-cover-copy">
-                <span class="logo-story-eyebrow">Our Logo Story</span>
-                <h2 class="logo-story-hero-title">An ancient script.<br>A caring touch.</h2>
-                <p class="logo-story-cover-desc">
-                  Our logo is derived from the ancient Sanskrit script of India. It stands for better health, quality of life and compassion for our fellow beings.
-                </p>
-              </div>
-            </div>
-
-            <!-- Right Editorial Panel: Origin & Three Pillars -->
-            <div class="logo-story-editorial">
-              <div class="logo-story-editorial-head">
-                <h2 class="logo-story-title">The story of our logo</h2>
-                <div class="logo-story-narrative">
-                  <p>
-                    For centuries, Sanskrit has carried India&rsquo;s learning from one generation to the next, including its knowledge of health and healing. We drew our logo from its ancient script because we see our own work the same way: care is something received, honoured and passed on.
-                  </p>
-                  <p>
-                    We shaped those traditional letterforms into bold, simple strokes, so that a mark with old roots feels at home in the present. One long line runs across the top and shelters everything beneath it. Below, two forms stand side by side, as a caregiver stands beside a person in need.
-                  </p>
-                </div>
-              </div>
-
-              <div class="logo-story-pillars">
-                <div class="logo-story-pillar-row">
-                  <h3 class="pillar-label">Better health</h3>
-                  <p class="pillar-copy">Health is where everything else begins. We want to help people feel well, stay well and face each day with strength.</p>
-                </div>
-                <div class="logo-story-pillar-row">
-                  <h3 class="pillar-label">Quality of life</h3>
-                  <p class="pillar-copy">Good care looks beyond illness. It makes room for comfort, dignity, independence and time with the people who matter.</p>
-                </div>
-                <div class="logo-story-pillar-row">
-                  <h3 class="pillar-label">Compassion for<br>fellow beings</h3>
-                  <p class="pillar-copy">Every person deserves to be heard and treated with kindness. Through the touch of health care, concern becomes something a person can feel.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Promise Strip -->
-          <div class="logo-story-promise">
-            <img src="/images/logo.png" alt="Hastra Healthcare Emblem" class="logo-story-promise-mark">
-            <p class="logo-story-promise-text">
-              Wherever you see this mark, it is our promise to care for you as one human being for another.
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -1519,7 +1462,7 @@
           <div class="footer-links-column">
             <h4>Company</h4>
             <a href="#about">About Us</a>
-            <a href="#logo-story">Our Logo Story</a>
+            <a href="/logo-story.html">Our Logo Story</a>
             <a href="/blueprints.html">R&D / Blueprints</a>
             <a href="#ethics">Ethics &amp; Safety</a>
             <a href="#contact">Contact</a>
@@ -1752,6 +1695,12 @@
             <p class="logo-story-promise-text">
               Wherever you see this mark, it is our promise to care for you as one human being for another.
             </p>
+          </div>
+
+          <div class="logo-story-modal-footer">
+            <a href="/logo-story.html" class="btn logo-story-modal-link">
+              Open Dedicated Page <i data-lucide="arrow-right"></i>
+            </a>
           </div>
         </div>
       </div>

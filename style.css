@@ -6367,6 +6367,42 @@ html.has-hash .navbar {
   position: relative;
 }
 
+.logo-story-standalone {
+  padding: 20px 0 100px;
+}
+
+.logo-story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.logo-story-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logo-story-modal-link {
+  background: #ffffff;
+  color: #111111 !important;
+  border-color: #ffffff;
+}
+
+#about-overlay .logo-story-modal-link,
+#about-overlay .logo-story-modal-link i,
+#about-overlay .logo-story-modal-link svg {
+  color: #111111 !important;
+}
+
+.logo-story-modal-link:hover {
+  background: #E8AE26;
+  border-color: #E8AE26;
+  color: #111111 !important;
+}
+
 .logo-story-shell {
   display: flex;
   flex-direction: column;
@@ -6585,6 +6621,9 @@ html.has-hash .navbar {
 @media (max-width: 768px) {
   .logo-story-section {
     padding: 60px 0 !important;
+  }
+  .logo-story-standalone {
+    padding: 16px 0 60px !important;
   }
   .logo-story-cover {
     padding: 32px 24px;
